@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-legal-intake-hero-zh-light.webp" width="100%" alt="dsh-legal-intake 横幅：左列是插件名、标题「EML 进来，台账出去」与两行价值句；右侧是一批 3 封合成 EML 的收件区（只读），按 Message-ID 去重后 1 封重发被拦下，只有 2 封进入台账页（req_455da4f6c27e、req_f07404d28828，工作表 Requests），下方是 doctor 报出的 4 个错误码与导出的 intake-ledger.xlsx">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-zh-light.webp" width="100%" alt="dsh-legal-intake 横幅：左列是插件名、标题「EML 进来，台账出去」与两行价值句；右侧是一批 3 封合成 EML 的收件区（只读），按 Message-ID 去重后 1 封重发被拦下，只有 2 封进入台账页（req_455da4f6c27e、req_f07404d28828，工作表 Requests），下方是 doctor 报出的 4 个错误码与导出的 intake-ledger.xlsx">
 </picture>
 
 # dsh-legal-intake
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-legal-intake
 - **不适合**：需要自动连邮箱收信、或需要替你做法律意见与审批结论的场景；本包只在本地读取你给出的文件。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="dsh-legal-intake 结构图：一批 EML 先经 parseEml() 解析（Subject / From 必填，缺则抛 E_LEGAL_EML_INVALID；缺 Message-ID 用内容哈希兜底，缺 Thread-Id 回退为 Message-ID），随后分成两道闸——R0 只读侧是 legal_intake_doctor（3 封报出 4 个错误码）与 legal_conflict_check（当事人名归一，同名异侧记 conflicts，同侧双角色报 E_LEGAL_PARTY_BOTH_SIDES）；R1 写入侧按 Message-ID 去重（3 封 → 2 条新需求 / 1 条重复）、按 NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER 顺序分类、写入 legal 域 requests 表并导出 intake-ledger.xlsx（工作表 Requests，2 行）">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="dsh-legal-intake 结构图：一批 EML 先经 parseEml() 解析（Subject / From 必填，缺则抛 E_LEGAL_EML_INVALID；缺 Message-ID 用内容哈希兜底，缺 Thread-Id 回退为 Message-ID），随后分成两道闸——R0 只读侧是 legal_intake_doctor（3 封报出 4 个错误码）与 legal_conflict_check（当事人名归一，同名异侧记 conflicts，同侧双角色报 E_LEGAL_PARTY_BOTH_SIDES）；R1 写入侧按 Message-ID 去重（3 封 → 2 条新需求 / 1 条重复）、按 NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER 顺序分类、写入 legal 域 requests 表并导出 intake-ledger.xlsx（工作表 Requests，2 行）">
 </picture>
 
 ## 三步上手
@@ -157,11 +157,11 @@ ledger intake-ledger.xlsx: 2 rows
 node samples/quickstart/run.mjs
 ```
 
-![dsh-legal-intake quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-legal-intake quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/quickstart.png)
 
 *合成 EML → 金标 `samples/quickstart/expected/result.json`；命令与哈希见 `screenshots.json`。*
 
-![dsh-legal-intake quickstart 真实运行输出](docs/assets/dsh-legal-intake-demo.gif)
+![dsh-legal-intake quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-hero-en-dark.webp">
-  <img src="docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="Banner do dsh-legal-intake: a coluna esquerda traz o nome do plugin, o título «EML in, a ledger out» e duas linhas de valor; à direita, uma caixa de entrada somente leitura com 3 EML sintéticos, 1 reenvio barrado pela deduplicação por Message-ID e 2 registros no livro (req_455da4f6c27e, req_f07404d28828, planilha Requests), com os 4 códigos do doctor e o intake-ledger.xlsx exportado abaixo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="Banner do dsh-legal-intake: a coluna esquerda traz o nome do plugin, o título «EML in, a ledger out» e duas linhas de valor; à direita, uma caixa de entrada somente leitura com 3 EML sintéticos, 1 reenvio barrado pela deduplicação por Message-ID e 2 registros no livro (req_455da4f6c27e, req_f07404d28828, planilha Requests), com os 4 códigos do doctor e o intake-ledger.xlsx exportado abaixo">
 </picture>
 
 # dsh-legal-intake
@@ -43,8 +43,8 @@ Recebe e-mails EML com solicitações jurídicas, deduplica por thread, classifi
 - **Não serve para**: ler uma caixa de correio automaticamente ou emitir opiniões jurídicas e decisões de aprovação por você; o pacote lê apenas os arquivos que você entrega.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-legal-intake: um lote de EML é analisado uma vez por parseEml() (Subject e From obrigatórios, senão E_LEGAL_EML_INVALID; sem Message-ID usa-se um hash do conteúdo e sem Thread-Id recorre-se ao Message-ID); depois divide-se em dois portões: o lado somente leitura executa legal_intake_doctor (4 códigos para estas 3 mensagens) e legal_conflict_check (nomes normalizados, lados opostos em conflicts, o mesmo nome nos dois lados como E_LEGAL_PARTY_BOTH_SIDES); o lado de escrita local deduplica por Message-ID (3 mensagens → 2 novos pedidos / 1 duplicado), classifica na ordem NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER, grava as linhas na tabela requests do domínio legal e exporta intake-ledger.xlsx (planilha Requests, 2 linhas)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-legal-intake: um lote de EML é analisado uma vez por parseEml() (Subject e From obrigatórios, senão E_LEGAL_EML_INVALID; sem Message-ID usa-se um hash do conteúdo e sem Thread-Id recorre-se ao Message-ID); depois divide-se em dois portões: o lado somente leitura executa legal_intake_doctor (4 códigos para estas 3 mensagens) e legal_conflict_check (nomes normalizados, lados opostos em conflicts, o mesmo nome nos dois lados como E_LEGAL_PARTY_BOTH_SIDES); o lado de escrita local deduplica por Message-ID (3 mensagens → 2 novos pedidos / 1 duplicado), classifica na ordem NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER, grava as linhas na tabela requests do domínio legal e exporta intake-ledger.xlsx (planilha Requests, 2 linhas)">
 </picture>
 
 ## Instalação em três passos
@@ -155,11 +155,11 @@ Ou rode você mesmo (execução real: a captura vem deste comando):
 node samples/quickstart/run.mjs
 ```
 
-![Saída real do quickstart do dsh-legal-intake](docs/assets/quickstart.png)
+![Saída real do quickstart do dsh-legal-intake](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/quickstart.png)
 
 *EML sintéticos → arquivo de referência `samples/quickstart/expected/result.json`; o comando e os hashes estão em `screenshots.json`.*
 
-![Saída real do quickstart do dsh-legal-intake](docs/assets/dsh-legal-intake-demo.gif)
+![Saída real do quickstart do dsh-legal-intake](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

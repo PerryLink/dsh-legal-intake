@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-hero-en-dark.webp">
-  <img src="docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="dsh-legal-intake banner: the left column carries the plugin name, the title 'EML in, a ledger out' and two value lines; the right side shows a read-only inbox of 3 synthetic EML messages, 1 resend stopped by Message-ID dedupe, 2 records landing in the ledger (req_455da4f6c27e, req_f07404d28828, sheet Requests), with the doctor's 4 issue codes and the exported intake-ledger.xlsx underneath">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="dsh-legal-intake banner: the left column carries the plugin name, the title 'EML in, a ledger out' and two value lines; the right side shows a read-only inbox of 3 synthetic EML messages, 1 resend stopped by Message-ID dedupe, 2 records landing in the ledger (req_455da4f6c27e, req_f07404d28828, sheet Requests), with the doctor's 4 issue codes and the exported intake-ledger.xlsx underneath">
 </picture>
 
 # dsh-legal-intake
@@ -45,8 +45,8 @@ Collect legal-request EML emails, deduplicate by thread, classify the request ty
 - **Not a fit**: automatically reading a mailbox, or producing legal opinions and approval decisions for you; the package only reads the files you hand it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="dsh-legal-intake structure: a batch of EML is parsed once by parseEml() (Subject and From required, otherwise E_LEGAL_EML_INVALID; a missing Message-ID falls back to a content hash, a missing Thread-Id to the Message-ID), then forks into two gates — the read-only side runs legal_intake_doctor (4 codes for these 3 messages) and legal_conflict_check (normalised party names, opposite sides recorded as conflicts, one name on both sides reported as E_LEGAL_PARTY_BOTH_SIDES); the local-write side dedupes by Message-ID (3 messages → 2 new requests / 1 duplicate), classifies in the fixed NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER order, stores rows in the legal requests table and exports intake-ledger.xlsx (sheet Requests, 2 rows)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="dsh-legal-intake structure: a batch of EML is parsed once by parseEml() (Subject and From required, otherwise E_LEGAL_EML_INVALID; a missing Message-ID falls back to a content hash, a missing Thread-Id to the Message-ID), then forks into two gates — the read-only side runs legal_intake_doctor (4 codes for these 3 messages) and legal_conflict_check (normalised party names, opposite sides recorded as conflicts, one name on both sides reported as E_LEGAL_PARTY_BOTH_SIDES); the local-write side dedupes by Message-ID (3 messages → 2 new requests / 1 duplicate), classifies in the fixed NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER order, stores rows in the legal requests table and exports intake-ledger.xlsx (sheet Requests, 2 rows)">
 </picture>
 
 ## Three-step setup
@@ -157,11 +157,11 @@ Or run it yourself (a real run — the screenshot comes from this command):
 node samples/quickstart/run.mjs
 ```
 
-![Real dsh-legal-intake quickstart run output](docs/assets/quickstart.png)
+![Real dsh-legal-intake quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/quickstart.png)
 
 *Synthetic EML → gold file `samples/quickstart/expected/result.json`; the command and hashes are recorded in `screenshots.json`.*
 
-![Real dsh-legal-intake quickstart run output](docs/assets/dsh-legal-intake-demo.gif)
+![Real dsh-legal-intake quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

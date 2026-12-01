@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-hero-en-dark.webp">
-  <img src="docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="dsh-legal-intake बैनर: बाएँ स्तंभ में प्लगइन का नाम, शीर्षक 'EML in, a ledger out' और दो मूल्य-पंक्तियाँ; दाईं ओर 3 सिंथेटिक EML का केवल-पढ़ने योग्य इनबॉक्स, Message-ID डिडुप्लिकेशन से रुका 1 दोबारा भेजा गया संदेश और लेजर में 2 रिकॉर्ड (req_455da4f6c27e, req_f07404d28828, शीट Requests), नीचे doctor के 4 कोड और निर्यात की गई intake-ledger.xlsx">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="dsh-legal-intake बैनर: बाएँ स्तंभ में प्लगइन का नाम, शीर्षक 'EML in, a ledger out' और दो मूल्य-पंक्तियाँ; दाईं ओर 3 सिंथेटिक EML का केवल-पढ़ने योग्य इनबॉक्स, Message-ID डिडुप्लिकेशन से रुका 1 दोबारा भेजा गया संदेश और लेजर में 2 रिकॉर्ड (req_455da4f6c27e, req_f07404d28828, शीट Requests), नीचे doctor के 4 कोड और निर्यात की गई intake-ledger.xlsx">
 </picture>
 
 # dsh-legal-intake
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-legal-intake
 - **उपयुक्त नहीं**: मेलबॉक्स से अपने आप मेल पढ़ना, या आपके लिए कानूनी राय और अनुमोदन निर्णय देना; पैकेज केवल वही फ़ाइलें पढ़ता है जो आप देते हैं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-intake-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="dsh-legal-intake संरचना: EML का एक बैच पहले parseEml() से पढ़ा जाता है (Subject और From अनिवार्य, न हों तो E_LEGAL_EML_INVALID; Message-ID न हो तो सामग्री-हैश और Thread-Id न हो तो Message-ID पर वापसी); फिर दो गेट में बँटता है — केवल-पढ़ने वाला पक्ष legal_intake_doctor (इन 3 संदेशों के 4 कोड) और legal_conflict_check (पक्षकार नाम सामान्यीकृत, विपरीत पक्ष conflicts में, एक ही नाम दोनों पक्षों पर E_LEGAL_PARTY_BOTH_SIDES) चलाता है; स्थानीय-लेखन पक्ष Message-ID से डिडुप्लिकेट करता है (3 संदेश → 2 नए अनुरोध / 1 डुप्लिकेट), NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER क्रम में वर्गीकृत करता है, legal requests तालिका में पंक्तियाँ लिखता है और intake-ledger.xlsx निर्यात करता है (Requests शीट, 2 पंक्तियाँ)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-flow-v5-light.svg" width="100%" alt="dsh-legal-intake संरचना: EML का एक बैच पहले parseEml() से पढ़ा जाता है (Subject और From अनिवार्य, न हों तो E_LEGAL_EML_INVALID; Message-ID न हो तो सामग्री-हैश और Thread-Id न हो तो Message-ID पर वापसी); फिर दो गेट में बँटता है — केवल-पढ़ने वाला पक्ष legal_intake_doctor (इन 3 संदेशों के 4 कोड) और legal_conflict_check (पक्षकार नाम सामान्यीकृत, विपरीत पक्ष conflicts में, एक ही नाम दोनों पक्षों पर E_LEGAL_PARTY_BOTH_SIDES) चलाता है; स्थानीय-लेखन पक्ष Message-ID से डिडुप्लिकेट करता है (3 संदेश → 2 नए अनुरोध / 1 डुप्लिकेट), NDA → MSA → CONTRACT_REVIEW → DISPUTE → COMPLIANCE → OTHER क्रम में वर्गीकृत करता है, legal requests तालिका में पंक्तियाँ लिखता है और intake-ledger.xlsx निर्यात करता है (Requests शीट, 2 पंक्तियाँ)">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -155,11 +155,11 @@ ledger intake-ledger.xlsx: 2 rows
 node samples/quickstart/run.mjs
 ```
 
-![dsh-legal-intake quickstart का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-legal-intake quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/quickstart.png)
 
 *सिंथेटिक EML → गोल्ड फ़ाइल `samples/quickstart/expected/result.json`; कमांड और हैश `screenshots.json` में दर्ज हैं।*
 
-![dsh-legal-intake quickstart का वास्तविक आउटपुट](docs/assets/dsh-legal-intake-demo.gif)
+![dsh-legal-intake quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
