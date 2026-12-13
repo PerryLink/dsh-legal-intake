@@ -7,7 +7,7 @@
 
 # dsh-legal-intake
 
-Current version `0.2.6`.
+Current version `0.2.7`.
 
 **Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by thread, with no network and no model call.**
 
@@ -163,7 +163,7 @@ node samples/quickstart/run.mjs
 
 ![Real dsh-legal-intake quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 `--check` recomputes the run and compares every field against the gold file, ending with `quickstart ok`: 3 synthetic EMLs produce 2 new requests, 1 duplicate, 4 QA issues and 2 ledger rows.
 

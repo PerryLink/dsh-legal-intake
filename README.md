@@ -7,7 +7,7 @@
 
 # dsh-legal-intake
 
-当前版本 `0.2.6`。
+当前版本 `0.2.7`。
 
 **把一封封法务需求邮件变成可复核的本地台账——按线程去重，不联网、不调模型。**
 
@@ -163,7 +163,7 @@ node samples/quickstart/run.mjs
 
 ![dsh-legal-intake quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `--check` 会重新计算并与金标逐字段比对，结尾输出 `quickstart ok`：3 封合成 EML 产生 2 条新需求、1 条去重、4 条体检问题、2 行台账。
 

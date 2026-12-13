@@ -149,7 +149,7 @@ Copie esta linha (tradução do prompt de demonstração de `package.json`, `dsh
 Tenho um e-mail de solicitação jurídica de um cliente e o manifesto de anexos: deduplique por thread, classifique o tipo de solicitação e exporte um registro.
 ```
 
-Ou rode você mesmo (execução real: a captura vem deste comando):
+Ou rode você mesmo (mockup ilustrativo (saída real renderizada): a captura vem deste comando):
 
 ```sh
 node samples/quickstart/run.mjs
@@ -161,7 +161,7 @@ node samples/quickstart/run.mjs
 
 ![Saída real do quickstart do dsh-legal-intake](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 `--check` recalcula e compara campo a campo com o arquivo de referência, terminando com `quickstart ok`: 3 EML sintéticos geram 2 solicitações novas, 1 duplicado, 4 problemas de checagem prévia e 2 linhas de registro.
 

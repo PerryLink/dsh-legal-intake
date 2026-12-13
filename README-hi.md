@@ -161,7 +161,7 @@ node samples/quickstart/run.mjs
 
 ![dsh-legal-intake quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 `--check` दोबारा गणना करके हर फ़ील्ड की गोल्ड फ़ाइल से तुलना करता है और `quickstart ok` पर खत्म होता है: 3 सिंथेटिक EML से 2 नए अनुरोध, 1 डुप्लिकेट, 4 जाँच समस्याएँ और 2 लेजर पंक्तियाँ बनती हैं।
 
