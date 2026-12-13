@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="Banner do dsh-legal-intake: a coluna esquerda traz o nome do plugin, o título «EML in, a ledger out» e duas linhas de valor; à direita, uma caixa de entrada somente leitura com 3 EML sintéticos, 1 reenvio barrado pela deduplicação por Message-ID e 2 registros no livro (req_455da4f6c27e, req_f07404d28828, planilha Requests), com os 4 códigos do doctor e o intake-ledger.xlsx exportado abaixo">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-legal-intake: a chamada legal_intake expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resultado de ingestão e desduplicação (intake 2 new / 1 dup; no mesmo turno reporta doctor 3 mensagens / 4 códigos e exporta um livro de 2 linhas)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>legal_intake</code> — no mesmo turno correm três chamadas reais por ordem: doctor (3 mensagens, 4 códigos de problema), intake (2 pedidos novos / 1 duplicado descartado) e export (um livro de 2 linhas); o cartão aberto mostra a entrada do intake (o corpo e os metadados dos anexos dos três EML sintéticos) e a saída <code>intake 2 new / 1 dup</code>. A sessão é um fixture construído a partir das saídas reais da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-legal-intake
 
-Versão atual `0.2.8`。
+Versão atual `0.2.9`。
 
 **Transforme uma pilha de e-mails de solicitações jurídicas em um registro local revisável — deduplicado por thread, sem rede e sem chamar modelo.**
 
@@ -367,7 +366,9 @@ node samples/quickstart/run.mjs --check                  # comparar campo a camp
 | `scripts/` | Scripts de build / verificação / aceitação e o gerador de imagens do README |
 | `test/` | `node --test` (7 arquivos / 14 casos) |
 
-O código TypeScript fica em `src/` e a saída de build em `lib/`. Versão atual do repositório `0.2.8`; `node --test test/*.test.mjs` passa (7 arquivos / 14 casos, 0 falhas). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow (quatro arquivos, zh/en × claro/escuro) e o diagrama de estrutura como SVG escrito à mão (flow-v5 claro e escuro) — e é seguro executar de novo; o antigo `dsh-legal-intake-flow-{light,dark}.svg` de versão única e as capturas de terminal ficam em `docs/assets/` para os links existentes, enquanto os READMEs referenciam apenas as imagens novas.
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-legal-intake-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
+
+O código TypeScript fica em `src/` e a saída de build em `lib/`. Versão atual do repositório `0.2.9`; `node --test test/*.test.mjs` passa (7 arquivos / 14 casos, 0 falhas). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow (quatro arquivos, zh/en × claro/escuro) e o diagrama de estrutura como SVG escrito à mão (flow-v5 claro e escuro) — e é seguro executar de novo; o antigo `dsh-legal-intake-flow-{light,dark}.svg` de versão única e as capturas de terminal ficam em `docs/assets/` para os links existentes, enquanto os READMEs referenciam apenas as imagens novas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, `perrylink`, `eml`
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="dsh-legal-intake banner: the left column carries the plugin name, the title 'EML in, a ledger out' and two value lines; the right side shows a read-only inbox of 3 synthetic EML messages, 1 resend stopped by Message-ID dedupe, 2 records landing in the ledger (req_455da4f6c27e, req_f07404d28828, sheet Requests), with the doctor's 4 issue codes and the exported intake-ledger.xlsx underneath">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-tool-card-2026-12-13.png" width="100%" alt="dsh-legal-intake real tool-result card: the legal_intake call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real intake/dedupe result (intake 2 new / 1 dup; the same turn also reports doctor 3 messages / 4 issue codes and exports a 2-row ledger)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>legal_intake</code> tool result — the same turn runs three real calls in order: doctor (3 messages, 4 issue codes), intake (2 new requests / 1 duplicate suppressed) and export (a 2-row ledger); the expanded card shows the intake input (the body and attachment metadata of the three synthetic EML messages) and the output <code>intake 2 new / 1 dup</code>. The session is a fixture built from the real tool outputs and loaded by the host, not a mockup.</sub>
 
 # dsh-legal-intake
 
-Current version `0.2.8`.
+Current version `0.2.9`.
 
 **Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by thread, with no network and no model call.**
 
@@ -366,6 +365,8 @@ node samples/quickstart/run.mjs --check                  # compare field by fiel
 | `fixtures/` | Repository-only public fixtures (the MIT NDA sample; not in the npm tarball) |
 | `scripts/` | Build / verification / acceptance scripts and the README asset generator |
 | `test/` | `node --test` (7 files / 14 cases) |
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-legal-intake-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 TypeScript sources live in `src/`, build output in `lib/`. Current repository version `0.2.8`; `node --test test/*.test.mjs` is green (7 files / 14 cases, 0 failures). The README pictures are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow (four files, zh/en × light/dark), the structure diagram as hand-written SVG (flow-v5 light and dark) — and are safe to re-run; the older single-skin `dsh-legal-intake-flow-{light,dark}.svg` and the terminal captures stay in `docs/assets/` for existing links, while the READMEs reference only the new images.
 

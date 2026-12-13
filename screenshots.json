@@ -40,5 +40,35 @@
     "alt": "dsh-legal-intake second capability run",
     "caption": "Illustrative mockup: rendered from command: node --test test/conflict.test.mjs — 4 tests passed, 0 failed (Conflicts pre-check: opposing sides and same-party-both-sides detection.) Run 2026-11-01; rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-legal-intake-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-legal-intake real tool-result card: the legal_intake call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real intake/dedupe result (intake 2 new / 1 dup; the same turn also reports doctor 3 messages / 4 issue codes and exports a 2-row ledger)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the legal_intake tool result from a fixture session built with the plugin's real outputs — the doctor reports 3 messages / 4 issue codes, intake stores 2 new requests and suppresses 1 duplicate, and the ledger export writes 2 rows. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:04:11.416Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-l/toolview-legal-intake-20261213/session.v4.jsonl",
+    "session_id": "toolview-legal-intake-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-l/scripts/capture-real-v3.mjs <token-url-file> toolview-legal-intake-20261213 legal_intake docs/assets/dsh-legal-intake-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"legal_intake\"]",
+      "card_state_ok": "[data-tool=\"legal_intake\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"legal_intake\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (legal_intake_doctor → legal_intake → legal_export_ledger); the capture expands the single [data-tool=\"legal_intake\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"legal_intake\" and the real EML input (Message-ID <syn-atlas-nda-001@example.test>, attachment Project-Atlas-NDA-v3.docx)",
+      "output section is the tool's real render() text: \"intake 2 new / 1 dup\"",
+      "the same fixture session contains the real outputs \"doctor messages=3 issues=4\" and \"ledger 2 rows\"",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "416e38aa311ee7beea4e0050cc6176152e19af25b93b5df4020077842f7df947",
+    "image_bytes": 120429
   }
 ]

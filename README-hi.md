@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-en-light.webp" width="100%" alt="dsh-legal-intake बैनर: बाएँ स्तंभ में प्लगइन का नाम, शीर्षक 'EML in, a ledger out' और दो मूल्य-पंक्तियाँ; दाईं ओर 3 सिंथेटिक EML का केवल-पढ़ने योग्य इनबॉक्स, Message-ID डिडुप्लिकेशन से रुका 1 दोबारा भेजा गया संदेश और लेजर में 2 रिकॉर्ड (req_455da4f6c27e, req_f07404d28828, शीट Requests), नीचे doctor के 4 कोड और निर्यात की गई intake-ledger.xlsx">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-tool-card-2026-12-13.png" width="100%" alt="dsh-legal-intake का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में legal_intake कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और इनटेक/डिडुप परिणाम (intake 2 new / 1 dup; उसी टर्न में doctor 3 संदेश / 4 कोड और 2-पंक्ति लेजर निर्यात)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>legal_intake</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में तीन वास्तविक कॉल क्रम से: doctor (3 संदेश, 4 समस्या-कोड), intake (2 नए अनुरोध / 1 डुप्लिकेट रोका गया) और export (2-पंक्ति लेजर); खुला कार्ड intake का इनपुट (तीन सिंथेटिक EML का मुख्य भाग और अनुलग्नक मेटाडेटा) और आउटपुट <code>intake 2 new / 1 dup</code> दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-legal-intake
 
-वर्तमान संस्करण `0.2.8`।
+वर्तमान संस्करण `0.2.9`।
 
 **कानूनी अनुरोधों के ढेरों ईमेल को समीक्षा-योग्य स्थानीय लेजर में बदलें — थ्रेड से डुप्लिकेट हटाकर, बिना नेटवर्क और बिना मॉडल कॉल।**
 
@@ -366,6 +365,8 @@ node samples/quickstart/run.mjs --check                  # गोल्ड फ�
 | `fixtures/` | केवल रेपो में रहने वाले सार्वजनिक fixtures (MIT NDA नमूना; npm tarball में नहीं) |
 | `scripts/` | बिल्ड / सत्यापन / स्वीकृति स्क्रिप्ट और README एसेट जनरेटर |
 | `test/` | `node --test` (7 फ़ाइलें / 14 केस) |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-legal-intake-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 TypeScript सोर्स `src/` में और बिल्ड आउटपुट `lib/` में है। मौजूदा रेपो वर्ज़न `0.2.8`; `node --test test/*.test.mjs` हरा है (7 फ़ाइलें / 14 केस, 0 विफलता)। README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं — hero बैनर Pillow से (चार फ़ाइलें, zh/en × हल्का/गहरा) और संरचना-चित्र हाथ से लिखे SVG से (flow-v5 हल्का और गहरा) — और दोबारा चलाना सुरक्षित है; पुराना एक-संस्करण `dsh-legal-intake-flow-{light,dark}.svg` और टर्मिनल कैप्चर मौजूदा लिंक के लिए `docs/assets/` में रखे गए हैं, जबकि README केवल नई तस्वीरों का संदर्भ देते हैं।
 

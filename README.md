@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-hero-zh-light.webp" width="100%" alt="dsh-legal-intake 横幅：左列是插件名、标题「EML 进来，台账出去」与两行价值句；右侧是一批 3 封合成 EML 的收件区（只读），按 Message-ID 去重后 1 封重发被拦下，只有 2 封进入台账页（req_455da4f6c27e、req_f07404d28828，工作表 Requests），下方是 doctor 报出的 4 个错误码与导出的 intake-ledger.xlsx">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-intake/main/docs/assets/dsh-legal-intake-tool-card-2026-12-13.png" width="100%" alt="dsh-legal-intake 真实工具结果卡片：DeepSeek Harness Web UI 中 legal_intake 工具调用展开后的输入参数与工具真实返回的入库去重结果（intake 2 new / 1 dup；同一轮还有 doctor 3 封邮件 4 个错误码、台账导出 2 行）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>legal_intake</code> 工具结果的真实渲染——同一轮里三个真实调用依次是 doctor（3 封邮件、4 个错误码）、intake（2 条新需求 / 1 封重复被拦下）与 export（台账 2 行）；展开的卡片显示 intake 的输入（3 封合成 EML 的正文与附件元数据）与输出 <code>intake 2 new / 1 dup</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-legal-intake
 
-当前版本 `0.2.8`。
+当前版本 `0.2.9`。
 
 **把一封封法务需求邮件变成可复核的本地台账——按线程去重，不联网、不调模型。**
 
@@ -365,6 +364,8 @@ node samples/quickstart/run.mjs --check                  # 与金标逐字段比
 | `fixtures/` | 仅仓库保留的公开 fixture（MIT NDA 样本，不在 npm tarball 里） |
 | `scripts/` | 构建 / 校验 / 验收脚本与 README 配图生成器 |
 | `test/` | `node --test`（7 个文件 / 14 个用例） |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-legal-intake-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 TypeScript 源码在 `src/`，构建产物在 `lib/`。当前仓库版本 `0.2.8`；`node --test test/*.test.mjs` 全绿（7 个文件 / 14 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画（`zh`/`en` × 深浅四版），结构图用手写 SVG 画（flow-v5 深浅双版）——可重复执行；旧的单版 `dsh-legal-intake-flow-{light,dark}.svg` 与终端截图保留在 `docs/assets/` 供外链使用，README 只引用新图。
 

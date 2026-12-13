@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-legal-intake-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `legal_intake_doctor` / `legal_intake` / `legal_export_ledger` output on `samples/quickstart/input` (doctor 3 messages / 4 issue codes; 2 new requests, 1 duplicate suppressed; 2-row ledger). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.9 (the current-version line and the repository-version note in the development section). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Fixed

@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-legal-intake",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs",
+    "pnpm test"
+  ],
+  "renderer": "scripts/gen-readme-assets.py",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-legal-intake-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:04:11.416Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-legal-intake-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-l/toolview-legal-intake-20261213/session.v4.jsonl",
+      "tool": "legal_intake",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-l/spec-dsh-legal-intake.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-l/scripts/capture-real-v3.mjs <token-url-file> toolview-legal-intake-20261213 legal_intake docs/assets/dsh-legal-intake-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"legal_intake\"]",
+        "card_state_ok": "[data-tool=\"legal_intake\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"legal_intake\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 3 real tool calls (legal_intake_doctor → legal_intake → legal_export_ledger); the capture expands the single [data-tool=\"legal_intake\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"legal_intake\" and the real EML input (Message-ID <syn-atlas-nda-001@example.test>, attachment Project-Atlas-NDA-v3.docx)",
+        "output section is the tool's real render() text: \"intake 2 new / 1 dup\"",
+        "the same fixture session contains the real outputs \"doctor messages=3 issues=4\" and \"ledger 2 rows\"",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "416e38aa311ee7beea4e0050cc6176152e19af25b93b5df4020077842f7df947",
+      "image_bytes": 120429,
+      "alt": "dsh-legal-intake real tool-result card: the legal_intake call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real intake/dedupe result (intake 2 new / 1 dup; the same turn also reports doctor 3 messages / 4 issue codes and exports a 2-row ledger)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the legal_intake tool result from a fixture session built with the plugin's real outputs — the doctor reports 3 messages / 4 issue codes, intake stores 2 new requests and suppresses 1 duplicate, and the ledger export writes 2 rows. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-legal-intake-tool-card-2026-12-13.png"
+}
