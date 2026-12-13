@@ -7,7 +7,7 @@
 
 # dsh-legal-intake
 
-Current version `0.2.7`.
+Current version `0.2.8`.
 
 **Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by thread, with no network and no model call.**
 
@@ -367,7 +367,7 @@ node samples/quickstart/run.mjs --check                  # compare field by fiel
 | `scripts/` | Build / verification / acceptance scripts and the README asset generator |
 | `test/` | `node --test` (7 files / 14 cases) |
 
-TypeScript sources live in `src/`, build output in `lib/`. Current repository version `0.2.1` (matches `package.json`); `node --test test/*.test.mjs` is green (7 files / 14 cases, 0 failures). The README pictures are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow (four files, zh/en × light/dark), the structure diagram as hand-written SVG (flow-v5 light and dark) — and are safe to re-run; the older single-skin `dsh-legal-intake-flow-{light,dark}.svg` and the terminal captures stay in `docs/assets/` for existing links, while the READMEs reference only the new images.
+TypeScript sources live in `src/`, build output in `lib/`. Current repository version `0.2.8`; `node --test test/*.test.mjs` is green (7 files / 14 cases, 0 failures). The README pictures are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow (four files, zh/en × light/dark), the structure diagram as hand-written SVG (flow-v5 light and dark) — and are safe to re-run; the older single-skin `dsh-legal-intake-flow-{light,dark}.svg` and the terminal captures stay in `docs/assets/` for existing links, while the READMEs reference only the new images.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, `perrylink`, `eml`
 

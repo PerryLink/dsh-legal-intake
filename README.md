@@ -7,7 +7,7 @@
 
 # dsh-legal-intake
 
-当前版本 `0.2.7`。
+当前版本 `0.2.8`。
 
 **把一封封法务需求邮件变成可复核的本地台账——按线程去重，不联网、不调模型。**
 
@@ -366,7 +366,7 @@ node samples/quickstart/run.mjs --check                  # 与金标逐字段比
 | `scripts/` | 构建 / 校验 / 验收脚本与 README 配图生成器 |
 | `test/` | `node --test`（7 个文件 / 14 个用例） |
 
-TypeScript 源码在 `src/`，构建产物在 `lib/`。当前仓库版本 `0.2.1`（与 `package.json` 一致）；`node --test test/*.test.mjs` 全绿（7 个文件 / 14 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画（`zh`/`en` × 深浅四版），结构图用手写 SVG 画（flow-v5 深浅双版）——可重复执行；旧的单版 `dsh-legal-intake-flow-{light,dark}.svg` 与终端截图保留在 `docs/assets/` 供外链使用，README 只引用新图。
+TypeScript 源码在 `src/`，构建产物在 `lib/`。当前仓库版本 `0.2.8`；`node --test test/*.test.mjs` 全绿（7 个文件 / 14 个用例，0 失败）。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画（`zh`/`en` × 深浅四版），结构图用手写 SVG 画（flow-v5 深浅双版）——可重复执行；旧的单版 `dsh-legal-intake-flow-{light,dark}.svg` 与终端截图保留在 `docs/assets/` 供外链使用，README 只引用新图。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, `perrylink`, `eml`
 

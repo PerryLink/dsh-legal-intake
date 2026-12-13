@@ -7,6 +7,8 @@
 
 # dsh-legal-intake
 
+Versión actual `0.2.8`。
+
 **Convierte un montón de correos de solicitudes legales en un registro local revisable — deduplicado por hilo, sin red y sin llamar a un modelo.**
 
 Un plugin local de recepción de solicitudes legales para DeepSeek Harness: parsea EML, clasifica el tipo de solicitud, deduplica por Message-ID / hilo y exporta un registro Excel. Los originales son de solo lectura y todo el resultado se queda en tu máquina.
@@ -365,7 +367,7 @@ node samples/quickstart/run.mjs --check                  # comparar campo por ca
 | `scripts/` | Scripts de build / verificación / aceptación y el generador de imágenes del README |
 | `test/` | `node --test` (7 archivos / 14 casos) |
 
-El código TypeScript está en `src/` y la salida de build en `lib/`. Versión actual del repositorio `0.2.1` (coincide con `package.json`); `node --test test/*.test.mjs` pasa en verde (7 archivos / 14 casos, 0 fallos). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) —el banner hero con Pillow (cuatro archivos, zh/en × claro/oscuro) y el diagrama de estructura como SVG escrito a mano (flow-v5 claro y oscuro)— y se pueden volver a ejecutar; el antiguo `dsh-legal-intake-flow-{light,dark}.svg` de una sola versión y las capturas de terminal se conservan en `docs/assets/` para los enlaces existentes, mientras que los README solo referencian las imágenes nuevas.
+El código TypeScript está en `src/` y la salida de build en `lib/`. Versión actual del repositorio `0.2.8`; `node --test test/*.test.mjs` pasa en verde (7 archivos / 14 casos, 0 fallos). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) —el banner hero con Pillow (cuatro archivos, zh/en × claro/oscuro) y el diagrama de estructura como SVG escrito a mano (flow-v5 claro y oscuro)— y se pueden volver a ejecutar; el antiguo `dsh-legal-intake-flow-{light,dark}.svg` de una sola versión y las capturas de terminal se conservan en `docs/assets/` para los enlaces existentes, mientras que los README solo referencian las imágenes nuevas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, `perrylink`, `eml`
 

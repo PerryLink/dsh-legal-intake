@@ -7,6 +7,8 @@
 
 # dsh-legal-intake
 
+Versão atual `0.2.8`。
+
 **Transforme uma pilha de e-mails de solicitações jurídicas em um registro local revisável — deduplicado por thread, sem rede e sem chamar modelo.**
 
 Um plugin local de recepção de solicitações jurídicas para o DeepSeek Harness: analisa EML, classifica o tipo de solicitação, deduplica por Message-ID / thread e exporta um registro Excel. Os originais são somente leitura e todo o resultado fica na sua máquina.
@@ -365,7 +367,7 @@ node samples/quickstart/run.mjs --check                  # comparar campo a camp
 | `scripts/` | Scripts de build / verificação / aceitação e o gerador de imagens do README |
 | `test/` | `node --test` (7 arquivos / 14 casos) |
 
-O código TypeScript fica em `src/` e a saída de build em `lib/`. Versão atual do repositório `0.2.1` (coincide com o `package.json`); `node --test test/*.test.mjs` passa (7 arquivos / 14 casos, 0 falhas). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow (quatro arquivos, zh/en × claro/escuro) e o diagrama de estrutura como SVG escrito à mão (flow-v5 claro e escuro) — e é seguro executar de novo; o antigo `dsh-legal-intake-flow-{light,dark}.svg` de versão única e as capturas de terminal ficam em `docs/assets/` para os links existentes, enquanto os READMEs referenciam apenas as imagens novas.
+O código TypeScript fica em `src/` e a saída de build em `lib/`. Versão atual do repositório `0.2.8`; `node --test test/*.test.mjs` passa (7 arquivos / 14 casos, 0 falhas). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow (quatro arquivos, zh/en × claro/escuro) e o diagrama de estrutura como SVG escrito à mão (flow-v5 claro e escuro) — e é seguro executar de novo; o antigo `dsh-legal-intake-flow-{light,dark}.svg` de versão única e as capturas de terminal ficam em `docs/assets/` para os links existentes, enquanto os READMEs referenciam apenas as imagens novas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, `perrylink`, `eml`
 
