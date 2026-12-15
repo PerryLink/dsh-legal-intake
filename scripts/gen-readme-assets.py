@@ -64,6 +64,7 @@ Requires:  Pillow + Windows fonts msyh.ttc / msyhbd.ttc / consola.ttf /
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -74,6 +75,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
 NAME = "dsh-legal-intake"
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 
 FONT_FILES = {
     "cjk": r"C:\Windows\Fonts\msyh.ttc",
@@ -727,7 +730,7 @@ def flow_svg(skin: str) -> str:
     fallback = ("no Subject / From → E_LEGAL_EML_INVALID (throws)   ·   "
                 "no Message-ID → mid-<content hash>   ·   no Thread-Id → "
                 "= Message-ID   ·   attachment content is never read")
-    require_svg(fallback, 11, "mono", 976, "fallback note")
+    require_svg(fallback, 11, "mono", 980, "fallback note")
     parts.append(line(60, 264, 1040, 264, s["rule"], 1))
     parts.append(t(60, 282, fallback, 11, s["faint"], "mono"))
 
@@ -870,7 +873,7 @@ def flow_svg(skin: str) -> str:
     parts.append(t(44, 630, tools_line, 11, s["faint"], "mono"))
     parts.append(t(1056, 630, "request_id = req_ + sha256(Message-ID)[:12]",
                    11, s["faint"], "mono", 400, "end"))
-    parts.append(t(44, 650, "0.2.1 · Apache-2.0 · synthetic sample only",
+    parts.append(t(44, 650, f"{PACKAGE_VERSION} · Apache-2.0 · synthetic sample only",
                    11, s["faint"], "sans"))
     parts.append(t(1056, 650,
                    "samples/quickstart/expected/result.json · 3 EML → "
