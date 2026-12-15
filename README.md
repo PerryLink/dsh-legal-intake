@@ -8,19 +8,19 @@
 
 当前版本 `0.2.9`。
 
-**把一封封法务需求邮件变成可复核的本地台账——按线程去重，不联网、不调模型。**
+**把一封封法务需求邮件变成可复核的本地台账——按 Message-ID 去重，不联网、不调模型。**
 
-面向 DeepSeek Harness 的本地法务需求收件插件：解析 EML、判断需求类型、按 Message-ID / 线程去重，再导出一份 Excel 台账；原文件只读，所有结果留在本机。
+面向 DeepSeek Harness 的本地法务需求收件插件：解析 EML、判断需求类型、按 Message-ID 去重，再导出一份 Excel 台账；原文件只读，所有结果留在本机。
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-intake/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-intake?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
@@ -38,9 +38,9 @@ dsh plugin --profile <profile> add dsh-legal-intake
 
 ## 它是什么
 
-把收到的法务需求 EML 邮件按线程去重、判断需求类型，再导出一份 Excel 台账。插件只在本地工作：你（或会话）把 EML 文本与附件清单交给 `legal_intake`，它解析邮件头、按 `Message-ID` 去重、用关键词把需求归到 `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER`，并把每条需求写进本地 `legal` 存储域；`legal_export_ledger` 再把这张表导出成 `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`。不连邮箱、不联网、不调用模型，原始 EML 与附件清单不会被修改。
+把收到的法务需求 EML 邮件按 Message-ID 去重、判断需求类型，再导出一份 Excel 台账。插件只在本地工作：你（或会话）把 EML 文本与附件清单交给 `legal_intake`，它解析邮件头、按 `Message-ID` 去重、用关键词把需求归到 `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER`，并把每条需求写进本地 `legal` 存储域；`legal_export_ledger` 再把这张表导出成 `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`。不连邮箱、不联网、不调用模型，原始 EML 与附件清单不会被修改。
 
-- **适合**：几十封客户或供应商发来的 EML 法务需求，需要按 Message-ID / 线程去重，再整理成一份能交给同事复核的台账。
+- **适合**：几十封客户或供应商发来的 EML 法务需求，需要按 Message-ID 去重，再整理成一份能交给同事复核的台账。
 - **不适合**：需要自动连邮箱收信、或需要替你做法律意见与审批结论的场景；本包只在本地读取你给出的文件。
 
 <picture>
@@ -80,7 +80,7 @@ dsh plugin --profile <profile> add dsh-legal-intake
 
    quickstart 读取随包的 3 封合成 EML 与 1 份附件清单，依次调用 `legal_intake_doctor → legal_intake → legal_export_ledger`。在会话里也可以直接说（`package.json` 的 `dsh.demo.prompt`）：
 
-   > 我有一封客户发来的法务需求邮件和附件清单，帮我按线程去重、判断需求类型，再导出一份台账。
+   > 我有一封客户发来的法务需求邮件和附件清单，帮我按 Message-ID 去重、判断需求类型，再导出一份台账。
 
    结尾应输出：
 
@@ -139,7 +139,7 @@ ledger intake-ledger.xlsx: 2 rows
 
 - 终端摘要：读了几封、几条新需求、几条重复被跳过、体检发现几个问题。
 - 台账：`$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`，工作表 `Requests`，一行一个需求（`request_id`、`subject`、`from`、`received_at`、`type`、`status`、`attachments`）。
-- 请求记录同时写入本地 `legal` 存储域的 `requests` 表；`request_id` 为 `req_` + `Message-ID` 的 SHA-256 前 12 位。
+- 请求记录同时写入本地 `legal` 存储域的 `requests` 表；`request_id` 默认是 `req_` + `Message-ID` 的 SHA-256 前 12 位；若该前缀已被另一封邮件占用，会自动加长到 16/24/32 位，不覆盖旧记录。
 - 原 EML 与附件清单不会被修改。
 
 ### 示例
@@ -147,7 +147,7 @@ ledger intake-ledger.xlsx: 2 rows
 直接复制这句话（`package.json` 里的演示提示词）：
 
 ```text
-我有一封客户发来的法务需求邮件和附件清单，帮我按线程去重、判断需求类型，再导出一份台账。
+我有一封客户发来的法务需求邮件和附件清单，帮我按 Message-ID 去重、判断需求类型，再导出一份台账。
 ```
 
 也可以自己跑（真实运行，截图即来自这条命令）：
@@ -244,7 +244,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 <details>
 <summary>装不上怎么办？</summary>
 
-确认 DSH `>=0.2.1-rc.3 <0.4.0`、Node `>=24.9 <25`，并用全新的 `DSH_HOME` 重试；完整步骤见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
+确认 DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`、Node `>=24.9.0 <25`，并用全新的 `DSH_HOME` 重试；完整步骤见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
 
 </details>
 
@@ -301,10 +301,10 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 - **alpha / partial / not counted / 非 GA。** 不作生产可用声明，也不构成法律意见、审批或交易结论。
 - **不自动收信。** 不连接邮箱、OA 或云服务；EML 文本与附件清单需由你（或会话）提供。
 - **附件只做元数据。** 不解析 docx / pdf 等附件内容；同名、空名与 0 字节附件只作为体检问题报告。
-- **EML 是轻量头解析。** 只要求 `Subject` / `From`；不支持 MIME 多部分解码，正文按纯文本处理。缺 `Message-ID` 时以内容哈希兜底，缺 `Thread-Id` 时回退为 `Message-ID`。
+- **EML 是轻量头解析。** 只要求 `Subject` / `From`；支持 RFC 5322 折叠头与 RFC 2047 编码词，并从简单 `multipart/*` 中提取附件元数据（文件名、SHA-256、字节数；base64/quoted-printable），但不解析附件内容、正文仍按纯文本处理。缺 `Message-ID` 时以内容哈希兜底，缺 `Thread-Id` 时回退为 `Message-ID`。
 - **分类是关键词启发式。** 按 `NDA` → `MSA` → 审查 → 诉讼 → 合规 的顺序先命中先归类，未命中归 `OTHER`，可能误判。
 - **去重只按 `Message-ID`。** 同一线程里 `Message-ID` 不同的新邮件不会被去重，只在体检里提示 `E_LEGAL_THREAD_REPEATED`。
-- **存储是 JSON KV。** `legal` 域（version 1）只有 `requests` 一张表，没有外键、跨表事务或迁移；`request_id` 由 `Message-ID` 的哈希前 12 位生成。
+- **存储是 JSON KV。** `legal` 域（version 1）只有 `requests` 一张表，没有外键、跨表事务或迁移；`request_id` 默认取 `Message-ID` 哈希前 12 位，前缀碰撞时自动加长。
 - **无客户端界面。** 本包是纯 host 形态，不注册 slot / 客户端包；所有操作走工具面。
 - **精确边界。** 每个工具的逐项边界以「工具面」表与 `ACCEPTANCE.csv` 为准。
 
@@ -319,7 +319,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`） |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`） |
 | Node | `>=24.9.0 <25`（`.nvmrc`：24） |
 | 平台 | 任何 DSH 可运行处；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
@@ -375,7 +375,7 @@ Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`,
 
 本项目是 [PerryLink](https://github.com/PerryLink) 维护的 DeepSeek Harness 插件家族成员（全部 Apache-2.0）。如果这个插件帮到了你，**给个 star**——它不解锁任何功能，但会让下一个人更容易找到它。
 
-- [@PerryLink](https://github.com/PerryLink) —— 创建者与维护者：EML 解析与线程去重、需求分类、入库前体检、当事人冲突预检、台账导出、quickstart 与验收套件、五语文档。
+- [@PerryLink](https://github.com/PerryLink) —— 创建者与维护者：EML 解析与Message-ID 去重、需求分类、入库前体检、当事人冲突预检、台账导出、quickstart 与验收套件、五语文档。
 - 领域家族与主线家族索引：[领域索引](https://perrylink.github.io/dsh-plugins/) · [主线家族](https://github.com/PerryLink/dsh-kit)。
 
 <details>

@@ -1,7 +1,7 @@
 {
   "name": "dsh-legal-intake",
   "version": "0.2.9",
-  "description": "Legal request intake from EML, thread dedupe and ledger export.",
+  "description": "Legal request intake from EML, Message-ID dedupe and ledger export.",
   "type": "module",
   "main": "./lib/plugin/index.js",
   "types": "./lib/plugin/index.d.ts",
@@ -41,7 +41,7 @@
     },
     "demo": {
       "sample": "samples/quickstart/input",
-      "prompt": "我有一封客户发来的法务需求邮件和附件清单，帮我按线程去重、判断需求类型，再导出一份台账。",
+      "prompt": "我有一封客户发来的法务需求邮件和附件清单，帮我按 Message-ID 去重、判断需求类型，再导出一份台账。",
       "expect": "samples/quickstart/expected/result.json",
       "screenshot": "docs/assets/quickstart.png",
       "reads": [
@@ -93,8 +93,8 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.5 <5.0.0 || ~4.2.0-alpha.3",
-    "@deepseek-ai/dsh-storage-domain": ">=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0"
+    "@deepseek-ai/dsh-storage-domain": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-rc.3 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-rc.3 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "dependencies": {
     "fflate": "0.8.3",

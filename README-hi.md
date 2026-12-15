@@ -8,19 +8,19 @@
 
 वर्तमान संस्करण `0.2.9`।
 
-**कानूनी अनुरोधों के ढेरों ईमेल को समीक्षा-योग्य स्थानीय लेजर में बदलें — थ्रेड से डुप्लिकेट हटाकर, बिना नेटवर्क और बिना मॉडल कॉल।**
+**कानूनी अनुरोधों के ढेरों ईमेल को समीक्षा-योग्य स्थानीय लेजर में बदलें — Message-ID से डुप्लिकेट हटाकर, बिना नेटवर्क और बिना मॉडल कॉल।**
 
-DeepSeek Harness के लिए स्थानीय कानूनी अनुरोध इनटेक प्लगइन: EML पार्स करें, अनुरोध का प्रकार तय करें, Message-ID / थ्रेड से डुप्लिकेट हटाएँ और Excel लेजर निर्यात करें। मूल फ़ाइलें केवल पढ़ने योग्य हैं और हर परिणाम आपकी मशीन पर ही रहता है।
+DeepSeek Harness के लिए स्थानीय कानूनी अनुरोध इनटेक प्लगइन: EML पार्स करें, अनुरोध का प्रकार तय करें, Message-ID / Message-ID से डुप्लिकेट हटाएँ और Excel लेजर निर्यात करें। मूल फ़ाइलें केवल पढ़ने योग्य हैं और हर परिणाम आपकी मशीन पर ही रहता है।
 
 अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-intake/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-intake?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
@@ -38,9 +38,9 @@ dsh plugin --profile <profile> add dsh-legal-intake
 
 ## यह क्या है
 
-कानूनी अनुरोधों वाले EML ईमेल लें, थ्रेड से डुप्लिकेट हटाएँ, अनुरोध का प्रकार तय करें और Excel लेजर निर्यात करें। प्लगइन केवल आपकी मशीन पर काम करता है: आप (या सत्र) EML टेक्स्ट और अनुलग्नक मैनिफ़ेस्ट `legal_intake` को देते हैं, जो हेडर पार्स करता है, `Message-ID` से डुप्लिकेट हटाता है, कीवर्ड से अनुरोध को `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER` में बाँटता है और हर अनुरोध को स्थानीय `legal` स्टोरेज डोमेन में लिखता है; फिर `legal_export_ledger` उस तालिका को `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx` में निर्यात करता है। कोई मेलबॉक्स कनेक्शन नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, और मूल EML व मैनिफ़ेस्ट कभी नहीं बदले जाते।
+कानूनी अनुरोधों वाले EML ईमेल लें, Message-ID से डुप्लिकेट हटाएँ, अनुरोध का प्रकार तय करें और Excel लेजर निर्यात करें। प्लगइन केवल आपकी मशीन पर काम करता है: आप (या सत्र) EML टेक्स्ट और अनुलग्नक मैनिफ़ेस्ट `legal_intake` को देते हैं, जो हेडर पार्स करता है, `Message-ID` से डुप्लिकेट हटाता है, कीवर्ड से अनुरोध को `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER` में बाँटता है और हर अनुरोध को स्थानीय `legal` स्टोरेज डोमेन में लिखता है; फिर `legal_export_ledger` उस तालिका को `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx` में निर्यात करता है। कोई मेलबॉक्स कनेक्शन नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, और मूल EML व मैनिफ़ेस्ट कभी नहीं बदले जाते।
 
-- **उपयुक्त**: ग्राहकों या आपूर्तिकर्ताओं से आए कुछ दर्जन EML कानूनी अनुरोध, जिन्हें Message-ID / थ्रेड से डुप्लिकेट हटाकर ऐसे लेजर में बदलना है जिसे सहकर्मी समीक्षा कर सके।
+- **उपयुक्त**: ग्राहकों या आपूर्तिकर्ताओं से आए कुछ दर्जन EML कानूनी अनुरोध, जिन्हें Message-ID / Message-ID से डुप्लिकेट हटाकर ऐसे लेजर में बदलना है जिसे सहकर्मी समीक्षा कर सके।
 - **उपयुक्त नहीं**: मेलबॉक्स से अपने आप मेल पढ़ना, या आपके लिए कानूनी राय और अनुमोदन निर्णय देना; पैकेज केवल वही फ़ाइलें पढ़ता है जो आप देते हैं।
 
 <picture>
@@ -80,7 +80,7 @@ dsh plugin --profile <profile> add dsh-legal-intake
 
    quickstart पैकेज के साथ आए तीन सिंथेटिक EML और एक अनुलग्नक मैनिफ़ेस्ट पढ़कर क्रम से `legal_intake_doctor → legal_intake → legal_export_ledger` कॉल करता है। सत्र में सीधे यह भी कह सकते हैं (`package.json` का डेमो प्रॉम्प्ट, `dsh.demo.prompt`):
 
-   > मेरे पास एक ग्राहक से आया कानूनी अनुरोध ईमेल और अनुलग्नक मैनिफ़ेस्ट है — थ्रेड से डुप्लिकेट हटाओ, अनुरोध का प्रकार बताओ और एक लेजर निर्यात करो।
+   > मेरे पास एक ग्राहक से आया कानूनी अनुरोध ईमेल और अनुलग्नक मैनिफ़ेस्ट है — Message-ID से डुप्लिकेट हटाओ, अनुरोध का प्रकार बताओ और एक लेजर निर्यात करो।
 
    आउटपुट इस तरह खत्म होना चाहिए:
 
@@ -139,7 +139,7 @@ ledger intake-ledger.xlsx: 2 rows
 
 - टर्मिनल सारांश: कितने संदेश पढ़े, कितने नए अनुरोध, कितने डुप्लिकेट छोड़े, और जाँच में कितनी समस्याएँ मिलीं।
 - लेजर: `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`, शीट `Requests`, प्रति अनुरोध एक पंक्ति (`request_id`, `subject`, `from`, `received_at`, `type`, `status`, `attachments`)।
-- अनुरोध रिकॉर्ड स्थानीय `legal` स्टोरेज डोमेन की `requests` तालिका में भी लिखे जाते हैं; `request_id` = `req_` + `Message-ID` के SHA-256 के पहले 12 हेक्स अक्षर।
+- अनुरोध रिकॉर्ड स्थानीय `legal` स्टोरेज डोमेन की `requests` तालिका में भी लिखे जाते हैं; `request_id` डिफ़ॉल्ट रूप से `req_` + `Message-ID` के SHA-256 के पहले 12 हेक्स अक्षर है; यदि वही उपसर्ग किसी अन्य मेल के पास है तो पुराना रिकॉर्ड ओवरराइट न करके 16/24/32 अक्षरों तक बढ़ाया जाता है।
 - मूल EML और अनुलग्नक मैनिफ़ेस्ट कभी नहीं बदले जाते।
 
 ### उदाहरण
@@ -147,7 +147,7 @@ ledger intake-ledger.xlsx: 2 rows
 यह पंक्ति कॉपी करें (`package.json` के डेमो प्रॉम्प्ट `dsh.demo.prompt` का अनुवाद):
 
 ```text
-मेरे पास एक ग्राहक से आया कानूनी अनुरोध ईमेल और अनुलग्नक मैनिफ़ेस्ट है — थ्रेड से डुप्लिकेट हटाओ, अनुरोध का प्रकार बताओ और एक लेजर निर्यात करो।
+मेरे पास एक ग्राहक से आया कानूनी अनुरोध ईमेल और अनुलग्नक मैनिफ़ेस्ट है — Message-ID से डुप्लिकेट हटाओ, अनुरोध का प्रकार बताओ और एक लेजर निर्यात करो।
 ```
 
 या खुद चलाएँ (वास्तविक रन — स्क्रीनशॉट इसी कमांड से है):
@@ -245,7 +245,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 <details>
 <summary>इंस्टॉल नहीं हो रहा — क्या करें?</summary>
 
-जाँचें कि DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` है, फिर नए `DSH_HOME` के साथ दोबारा आज़माएँ; पूरे कदम [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) में हैं।
+जाँचें कि DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` और Node `>=24.9.0 <25` है, फिर नए `DSH_HOME` के साथ दोबारा आज़माएँ; पूरे कदम [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) में हैं।
 
 </details>
 
@@ -302,10 +302,10 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 - **alpha / partial / not counted / GA नहीं।** उत्पादन-तैयारी का दावा नहीं, और कानूनी राय, अनुमोदन या लेन-देन निष्कर्ष नहीं।
 - **स्वचालित मेल प्राप्ति नहीं।** मेलबॉक्स, OA या क्लाउड से नहीं जुड़ता; EML टेक्स्ट और मैनिफ़ेस्ट आप (या सत्र) को देने होंगे।
 - **अनुलग्नक केवल मेटाडेटा।** docx / pdf या अन्य अनुलग्नक सामग्री नहीं पढ़ी जाती; एक जैसे, खाली और 0 बाइट अनुलग्नक केवल जाँच समस्याओं के रूप में रिपोर्ट होते हैं।
-- **हल्का EML हेडर पार्सिंग।** केवल `Subject` / `From` आवश्यक; MIME multipart डिकोडिंग नहीं है और बॉडी सादे टेक्स्ट की तरह मानी जाती है। `Message-ID` न हो तो सामग्री हैश, `Thread-Id` न हो तो `Message-ID` उपयोग होता है।
+- **हल्का EML हेडर पार्सिंग।** केवल `Subject` / `From` आवश्यक; RFC 5322 मुड़े हेडर और RFC 2047 encoded-word डिकोड होते हैं, तथा सरल `multipart/*` से अटैचमेंट मेटाडेटा (नाम, SHA-256, बाइट आकार; base64/quoted-printable) निकाला जाता है—अटैचमेंट सामग्री पार्स नहीं होती और बॉडी सादे टेक्स्ट की तरह रहती है। `Message-ID` न हो तो सामग्री हैश, `Thread-Id` न हो तो `Message-ID` उपयोग होता है।
 - **कीवर्ड-आधारित वर्गीकरण।** क्रम से `NDA` → `MSA` → समीक्षा → विवाद → अनुपालन आज़माता है और पहला मेल लेता है, वरना `OTHER`; गलत वर्गीकरण संभव है।
 - **डुप्लिकेट केवल `Message-ID` से।** उसी थ्रेड में अलग `Message-ID` वाला नया ईमेल डुप्लिकेट नहीं माना जाता; जाँच केवल `E_LEGAL_THREAD_REPEATED` बताती है।
-- **स्टोरेज JSON KV है।** `legal` डोमेन (version 1) में केवल एक `requests` तालिका है, कोई foreign key, क्रॉस-टेबल ट्रांज़ैक्शन या माइग्रेशन नहीं; `request_id` `Message-ID` हैश के पहले 12 हेक्स अक्षरों से बनता है।
+- **स्टोरेज JSON KV है।** `legal` डोमेन (version 1) में केवल एक `requests` तालिका है, कोई foreign key, क्रॉस-टेबल ट्रांज़ैक्शन या माइग्रेशन नहीं; `request_id` डिफ़ॉल्ट रूप से `Message-ID` हैश के पहले 12 हेक्स अक्षर हैं और उपसर्ग टकराव पर स्वतः लंबा होता है।
 - **कोई क्लाइंट UI नहीं।** पैकेज केवल host है और कोई slot या क्लाइंट पैकेज पंजीकृत नहीं करता; सब कुछ टूल सतह से होता है।
 - **सटीक सीमाएँ।** प्रत्येक टूल की सीमा ठीक "टूल सतह" तालिका और `ACCEPTANCE.csv` के अनुसार है।
 
@@ -320,7 +320,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`package.json` का `engines.dsh`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` का `engines.dsh`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | प्लेटफ़ॉर्म | जहाँ DSH चले; केवल स्थानीय फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |
@@ -376,7 +376,7 @@ Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, 
 
 यह प्रोजेक्ट [PerryLink](https://github.com/PerryLink) द्वारा अनुरक्षित DeepSeek Harness प्लगइन परिवार का सदस्य है (सभी Apache-2.0)। अगर यह उपयोगी हो, तो **एक star अगले व्यक्ति को इसे खोजने में मदद करता है** — इसके पीछे कोई सुविधा नहीं छिपी है।
 
-- [@PerryLink](https://github.com/PerryLink) — निर्माता और अनुरक्षक: EML पार्सिंग और थ्रेड डुप्लिकेट हटाना, अनुरोध वर्गीकरण, इनटेक-पूर्व जाँच, पक्ष संघर्ष पूर्व-जाँच, लेजर निर्यात, quickstart और स्वीकृति सूट, और पाँच-भाषा दस्तावेज़।
+- [@PerryLink](https://github.com/PerryLink) — निर्माता और अनुरक्षक: EML पार्सिंग और Message-ID डुप्लिकेट हटाना, अनुरोध वर्गीकरण, इनटेक-पूर्व जाँच, पक्ष संघर्ष पूर्व-जाँच, लेजर निर्यात, quickstart और स्वीकृति सूट, और पाँच-भाषा दस्तावेज़।
 - डोमेन और मुख्य परिवार इंडेक्स: [डोमेन इंडेक्स](https://perrylink.github.io/dsh-plugins/) · [मुख्य परिवार](https://github.com/PerryLink/dsh-kit)।
 
 <details>

@@ -8,19 +8,19 @@
 
 Current version `0.2.9`.
 
-**Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by thread, with no network and no model call.**
+**Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by Message-ID, with no network and no model call.**
 
-A local legal-request intake plugin for DeepSeek Harness: parse EML, classify the request type, deduplicate by Message-ID / thread, and export an Excel ledger. Originals are read-only and every result stays on your machine.
+A local legal-request intake plugin for DeepSeek Harness: parse EML, classify the request type, deduplicate by Message-ID (thread repeats are only flagged by doctor), and export an Excel ledger. Originals are read-only and every result stays on your machine.
 
 Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-intake/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-intake?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
@@ -38,9 +38,9 @@ dsh plugin --profile <profile> add dsh-legal-intake
 
 ## What it is
 
-Collect legal-request EML emails, deduplicate by thread, classify the request type, and export an Excel ledger. The plugin works only on your machine: you (or the session) hand EML text plus an attachment manifest to `legal_intake`, which parses the headers, deduplicates by `Message-ID`, classifies the request into `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER` with keywords, and writes each request into the local `legal` storage domain; `legal_export_ledger` then exports that table to `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`. No mailbox connection, no network, no model call, and the original EML and attachment manifest are never modified.
+Collect legal-request EML emails, deduplicate by Message-ID, classify the request type, and export an Excel ledger. The plugin works only on your machine: you (or the session) hand EML text plus an attachment manifest to `legal_intake`, which parses the headers, deduplicates by `Message-ID`, classifies the request into `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER` with keywords, and writes each request into the local `legal` storage domain; `legal_export_ledger` then exports that table to `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`. No mailbox connection, no network, no model call, and the original EML and attachment manifest are never modified.
 
-- **Good fit**: a few dozen EML legal requests from clients or suppliers that must be deduplicated by Message-ID / thread and turned into a ledger a colleague can review.
+- **Good fit**: a few dozen EML legal requests from clients or suppliers that must be deduplicated by Message-ID (thread repeats are only flagged by doctor) and turned into a ledger a colleague can review.
 - **Not a fit**: automatically reading a mailbox, or producing legal opinions and approval decisions for you; the package only reads the files you hand it.
 
 <picture>
@@ -80,7 +80,7 @@ Collect legal-request EML emails, deduplicate by thread, classify the request ty
 
    The quickstart reads the three synthetic EMLs and one attachment manifest shipped with the package and calls `legal_intake_doctor → legal_intake → legal_export_ledger` in order. Inside a session you can also just ask — this is a translation of the demo prompt shipped in `package.json` as `dsh.demo.prompt`:
 
-   > I have a legal-request email from a client plus the attachment manifest — deduplicate by thread, classify the request type, and export a ledger.
+   > I have a legal-request email from a client plus the attachment manifest — deduplicate by Message-ID, classify the request type, and export a ledger.
 
    It should end with:
 
@@ -139,7 +139,7 @@ Output:
 
 - A terminal summary: how many messages were read, how many new requests, how many duplicates were skipped, and how many QA issues were found.
 - The ledger: `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`, sheet `Requests`, one row per request (`request_id`, `subject`, `from`, `received_at`, `type`, `status`, `attachments`).
-- Request records are also written to the `requests` table of the local `legal` storage domain; `request_id` is `req_` plus the first 12 hex characters of the SHA-256 of `Message-ID`.
+- Request records are also written to the `requests` table of the local `legal` storage domain; `request_id` is `req_` plus the first 12 hex characters of the SHA-256 of `Message-ID` by default; if that prefix is already used by a different message, it lengthens to 16/24/32 hex characters instead of overwriting the old record.
 - The original EML and attachment manifest are never modified.
 
 ### Examples
@@ -147,7 +147,7 @@ Output:
 Paste this line (translated from the demo prompt shipped in `package.json` as `dsh.demo.prompt`):
 
 ```text
-I have a legal-request email from a client plus the attachment manifest — deduplicate by thread, classify the request type, and export a ledger.
+I have a legal-request email from a client plus the attachment manifest — deduplicate by Message-ID, classify the request type, and export a ledger.
 ```
 
 Or run it yourself (a real run — the screenshot comes from this command):
@@ -245,7 +245,7 @@ Symptom / cause / action steps are in [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)
 <details>
 <summary>It will not install — what now?</summary>
 
-Check DSH `>=0.2.1-rc.3 <0.4.0` and Node `>=24.9 <25`, then retry with a fresh `DSH_HOME`; full steps are in [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Check DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` and Node `>=24.9.0 <25`, then retry with a fresh `DSH_HOME`; full steps are in [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -302,10 +302,10 @@ Writing tools are marked **R1 (local write)**, read-only tools **R0**; see "Tool
 - **Alpha / partial / not counted / not GA.** No production-readiness claim, and no legal opinion, approval or transaction conclusion.
 - **No automatic mail retrieval.** It connects to no mailbox, OA or cloud service; EML text and the attachment manifest must be supplied by you (or the session).
 - **Metadata-only attachments.** It parses no docx / pdf or other attachment content; duplicate, empty and zero-byte attachments are reported as QA issues only.
-- **Lightweight EML header parsing.** Only `Subject` / `From` are required; MIME multipart decoding is unsupported and the body is treated as plain text. A missing `Message-ID` falls back to a content hash, and a missing `Thread-Id` falls back to `Message-ID`.
+- **Lightweight EML header parsing.** Only `Subject` / `From` are required; folded RFC 5322 headers and RFC 2047 encoded-words are decoded, and simple `multipart/*` attachment metadata (filename, SHA-256, byte size; base64/quoted-printable) is extracted without parsing attachment content; the body is still treated as plain text. A missing `Message-ID` falls back to a content hash, and a missing `Thread-Id` falls back to `Message-ID`.
 - **Keyword-heuristic classification.** It tries `NDA` → `MSA` → review → dispute → compliance in order and takes the first match, defaulting to `OTHER`; misclassification is possible.
 - **Deduplication is by `Message-ID` only.** A new email in the same thread with a different `Message-ID` is not deduplicated; QA only reports `E_LEGAL_THREAD_REPEATED`.
-- **Storage is JSON KV.** The `legal` domain (version 1) has a single `requests` table with no foreign keys, cross-table transactions or migrations; `request_id` is derived from the first 12 hex characters of the `Message-ID` hash.
+- **Storage is JSON KV.** The `legal` domain (version 1) has a single `requests` table with no foreign keys, cross-table transactions or migrations; `request_id` defaults to the first 12 hex characters of the `Message-ID` hash and lengthens automatically on a prefix collision.
 - **No client UI.** The package is host-only and registers no slot or client package; everything goes through the tool surface.
 - **Exact boundaries.** Per-tool boundaries are exactly the "Tool surface" table plus `ACCEPTANCE.csv`.
 
@@ -320,7 +320,7 @@ Writing tools are marked **R1 (local write)**, read-only tools **R0**; see "Tool
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` in `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` in `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Platforms | Anywhere DSH runs; local files only |
 | Data | No network, no model call, no upload |
@@ -376,7 +376,7 @@ Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, 
 
 This project is part of the DeepSeek Harness plugin family from [PerryLink](https://github.com/PerryLink) (all Apache-2.0). If it is useful, **a star helps the next person find it** — nothing is gated behind it.
 
-- [@PerryLink](https://github.com/PerryLink) — creator and maintainer: EML parsing and thread dedupe, request classification, pre-intake QA, party conflict pre-check, ledger export, the quickstart and acceptance suite, and the five-language docs.
+- [@PerryLink](https://github.com/PerryLink) — creator and maintainer: EML parsing and Message-ID dedupe, request classification, pre-intake QA, party conflict pre-check, ledger export, the quickstart and acceptance suite, and the five-language docs.
 - Domain- and mainline-family indexes: [Domain index](https://perrylink.github.io/dsh-plugins/) · [Mainline family](https://github.com/PerryLink/dsh-kit).
 
 <details>

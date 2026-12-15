@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+
 export type IntakeErrorCode = 'E_LEGAL_EML_INVALID' | 'E_LEGAL_DUP_THREAD' | 'E_LEGAL_LEDGER_FAILED'
 /** Codes reported in the EML doctor / conflicts output (not thrown). */
 export type IntakeIssueCode =
@@ -69,15 +71,116 @@ export class IntakeError extends Error {
   }
 }
 export interface Eml { message_id: string; thread_id: string; subject: string; from: string; date: string; body: string; attachments: { name: string; sha256: string; size: number }[] }
+/** Decode RFC 2047 encoded-words (`=?UTF-8?B?...?=`, Q-encoding) in header values. */
+function decodeEncodedWords(value: string): string {
+  const joined = value.replace(/\?=\s+=\?/g, '?==?')
+  return joined.replace(/=\?([^?]+)\?([bBqQ])\?([^?]*)\?=/g, (_match, charset: string, encoding: string, data: string) => {
+    const bytes: number[] = []
+    if (encoding.toUpperCase() === 'B') {
+      for (const byte of Buffer.from(data, 'base64')) bytes.push(byte)
+    } else {
+      const raw = data.replace(/_/g, ' ')
+      for (let i = 0; i < raw.length; i += 1) {
+        if (raw[i] === '=' && /^[0-9a-fA-F]{2}$/.test(raw.slice(i + 1, i + 3))) {
+          bytes.push(Number.parseInt(raw.slice(i + 1, i + 3), 16))
+          i += 2
+        } else {
+          bytes.push(raw.charCodeAt(i))
+        }
+      }
+    }
+    const buffer = Buffer.from(bytes)
+    const label = charset.trim().toLowerCase()
+    if (label === 'iso-8859-1' || label === 'latin1' || label === 'windows-1252') return buffer.toString('latin1')
+    if (label === 'utf-8' || label === 'utf8') return buffer.toString('utf8')
+    try { return new TextDecoder(label).decode(buffer) } catch { return buffer.toString('utf8') }
+  })
+}
+/** Candidate request ids: keep the legacy 12-hex prefix first, then longer hashes for collisions. */
+export function requestIdCandidates(messageId: string): string[] {
+  const digest = createHash('sha256').update(messageId).digest('hex')
+  return [12, 16, 24, 32].map((length) => `req_${digest.slice(0, length)}`)
+}
+
+function headerValue(headers: string, name: string): string {
+  const match = new RegExp(`^${name}:\\s*(.+)$`, 'im').exec(headers)
+  return match?.[1]?.trim() ?? ''
+}
+
+function decodeTransfer(data: string, encoding: string): Buffer {
+  const normalized = encoding.trim().toLowerCase()
+  if (normalized === 'base64') return Buffer.from(data.replace(/\s+/g, ''), 'base64')
+  if (normalized === 'quoted-printable') {
+    const bytes: number[] = []
+    const raw = data.replace(/=\r?\n/g, '')
+    for (let i = 0; i < raw.length; i += 1) {
+      if (raw[i] === '=' && /^[0-9a-fA-F]{2}$/.test(raw.slice(i + 1, i + 3))) {
+        bytes.push(Number.parseInt(raw.slice(i + 1, i + 3), 16))
+        i += 2
+      } else {
+        bytes.push(raw.charCodeAt(i))
+      }
+    }
+    return Buffer.from(bytes)
+  }
+  return Buffer.from(data, 'utf8')
+}
+
+/** Extract attachment metadata from a simple multipart EML; never parses attachment content. */
+function parseMimeAttachments(text: string): Eml['attachments'] {
+  try {
+    const split = text.search(/\r?\n\r?\n/)
+    if (split < 0) return []
+    const headerBlock = text.slice(0, split).replace(/\r?\n[ \t]+/g, ' ')
+    const boundaryMatch = /boundary=(?:"([^"]+)"|([^;\s]+))/i.exec(headerValue(headerBlock, 'Content-Type'))
+    const boundary = boundaryMatch?.[1] ?? boundaryMatch?.[2]
+    if (!boundary) return []
+    const body = text.slice(split).replace(/^\r?\n\r?\n/, '')
+    const chunks = body.split(`--${boundary}`)
+    const attachments: Eml['attachments'] = []
+    for (const rawChunk of chunks.slice(1)) {
+      if (rawChunk.startsWith('--')) break
+      const chunk = rawChunk.replace(/^\r?\n/, '')
+      const separator = chunk.search(/\r?\n\r?\n/)
+      if (separator < 0) continue
+      const partHeaders = chunk.slice(0, separator).replace(/\r?\n[ \t]+/g, ' ')
+      let data = chunk.slice(separator).replace(/^\r?\n\r?\n/, '')
+      data = data.replace(/\r?\n$/, '')
+      const disposition = headerValue(partHeaders, 'Content-Disposition')
+      const contentType = headerValue(partHeaders, 'Content-Type')
+      let filename = ''
+      const extended = /filename\*\s*=\s*(?:UTF-8''|utf-8'')([^;\r\n]+)/i.exec(disposition)
+      if (extended) {
+        try { filename = decodeURIComponent(extended[1]!.trim().replace(/^"|"$/g, '')) } catch { filename = extended[1]!.trim() }
+      }
+      if (!filename) {
+        const plain = /filename\s*=\s*"?([^";\r\n]+)"?/i.exec(disposition) ?? /name\s*=\s*"?([^";\r\n]+)"?/i.exec(contentType)
+        if (plain) filename = plain[1]!.trim()
+      }
+      filename = decodeEncodedWords(filename)
+      if (!/attachment/i.test(disposition) && filename === '') continue
+      const bytes = decodeTransfer(data, headerValue(partHeaders, 'Content-Transfer-Encoding'))
+      attachments.push({ name: filename, sha256: createHash('sha256').update(bytes).digest('hex'), size: bytes.length })
+    }
+    return attachments
+  } catch {
+    return []
+  }
+}
 export function parseEml(text: string, attachments: Eml['attachments'] = []): Eml {
   const split = text.split(/\r?\n\r?\n/)
-  const head = split.shift() ?? ''
+  // Unfold RFC 5322 continuation lines (leading whitespace) before reading headers.
+  const head = (split.shift() ?? '').replace(/\r?\n[ \t]+/g, ' ')
   const body = split.join('\n\n').trim()
-  const h = (name: string) => { const m = new RegExp(`^${name}:\\s*(.+)$`, 'im').exec(head); return m?.[1]?.trim() ?? '' }
+  const h = (name: string) => { const m = new RegExp(`^${name}:\\s*(.+)$`, 'im').exec(head); return m?.[1] ? decodeEncodedWords(m[1].trim()) : '' }
   const subject = h('Subject'), from = h('From'), date = h('Date'), mid = h('Message-ID') || `mid-${hash(text)}`
   const thread = h('Thread-Id') || mid
   if (!subject || !from) throw new IntakeError('E_LEGAL_EML_INVALID', 'EML needs Subject and From')
-  return { message_id: mid, thread_id: thread, subject, from, date, body, attachments }
+  const merged = [...attachments]
+  for (const parsed of parseMimeAttachments(text)) {
+    if (!merged.some((item) => item.name === parsed.name && item.sha256 === parsed.sha256 && item.size === parsed.size)) merged.push(parsed)
+  }
+  return { message_id: mid, thread_id: thread, subject, from, date, body, attachments: merged }
 }
 export function hash(text: string): string { let h = 5381; for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0; return Math.abs(h).toString(36) }
 export function classify(subject: string, body: string): string { const t = `${subject}\n${body}`; if (/NDA|保密协议/i.test(t)) return 'NDA'; if (/MSA|主协议|框架协议/i.test(t)) return 'MSA'; if (/审查|审阅|review/i.test(t)) return 'CONTRACT_REVIEW'; if (/诉讼|仲裁|争议/i.test(t)) return 'DISPUTE'; if (/合规|GDPR|数据/i.test(t)) return 'COMPLIANCE'; return 'OTHER' }

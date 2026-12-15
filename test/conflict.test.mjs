@@ -39,3 +39,11 @@ test('unrelated existing matters produce no conflicts', async () => {
   }, exec)
   assert.equal(r.conflicts.length, 0)
 })
+
+test('punctuation and company suffixes normalize for conflict matching', async () => {
+  const r = await tools['legal_conflict_check'].execute({
+    new_parties: [{ name: 'Acme, Inc.', role: 'client' }, { name: '上海某某有限公司', role: 'client' }],
+    existing: [{ matter_id: 'M-9', parties: [{ name: 'Acme Inc', role: 'adverse' }, { name: '上海某某', role: 'adverse' }] }],
+  }, exec)
+  assert.equal(r.conflicts.length, 2)
+})

@@ -23,7 +23,7 @@
 
 ## Install or activation fails
 
-- DSH must satisfy `>=0.2.1-rc.3 <0.4.0`; Node must be `>=24.9 <25`.
+- DSH must satisfy `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`; Node must be `>=24.9.0 <25`.
 - Run `dsh --version` and `node --version`, then retry with a fresh `DSH_HOME`:
 
 ```sh

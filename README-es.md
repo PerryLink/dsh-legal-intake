@@ -8,19 +8,19 @@
 
 Versión actual `0.2.9`。
 
-**Convierte un montón de correos de solicitudes legales en un registro local revisable — deduplicado por hilo, sin red y sin llamar a un modelo.**
+**Convierte un montón de correos de solicitudes legales en un registro local revisable — deduplicado por Message-ID, sin red y sin llamar a un modelo.**
 
-Un plugin local de recepción de solicitudes legales para DeepSeek Harness: parsea EML, clasifica el tipo de solicitud, deduplica por Message-ID / hilo y exporta un registro Excel. Los originales son de solo lectura y todo el resultado se queda en tu máquina.
+Un plugin local de recepción de solicitudes legales para DeepSeek Harness: parsea EML, clasifica el tipo de solicitud, deduplica por Message-ID (las repeticiones de hilo solo se avisan en el doctor) y exporta un registro Excel. Los originales son de solo lectura y todo el resultado se queda en tu máquina.
 
 Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-intake/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-intake?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-intake/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-intake?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-intake)
@@ -38,9 +38,9 @@ dsh plugin --profile <profile> add dsh-legal-intake
 
 ## Qué es
 
-Recibe correos EML con solicitudes legales, los deduplica por hilo, clasifica el tipo de solicitud y exporta un registro Excel. El plugin trabaja solo en tu máquina: tú (o la sesión) entregas el texto EML y el manifiesto de adjuntos a `legal_intake`, que parsea las cabeceras, deduplica por `Message-ID`, clasifica la solicitud en `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER` mediante palabras clave y escribe cada solicitud en el dominio de almacenamiento local `legal`; después `legal_export_ledger` exporta esa tabla a `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`. Sin conexión al buzón, sin red, sin llamada a modelo, y el EML y el manifiesto originales nunca se modifican.
+Recibe correos EML con solicitudes legales, los deduplica por Message-ID, clasifica el tipo de solicitud y exporta un registro Excel. El plugin trabaja solo en tu máquina: tú (o la sesión) entregas el texto EML y el manifiesto de adjuntos a `legal_intake`, que parsea las cabeceras, deduplica por `Message-ID`, clasifica la solicitud en `NDA` / `MSA` / `CONTRACT_REVIEW` / `DISPUTE` / `COMPLIANCE` / `OTHER` mediante palabras clave y escribe cada solicitud en el dominio de almacenamiento local `legal`; después `legal_export_ledger` exporta esa tabla a `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`. Sin conexión al buzón, sin red, sin llamada a modelo, y el EML y el manifiesto originales nunca se modifican.
 
-- **Encaja**: unas decenas de EML con solicitudes legales de clientes o proveedores que deben deduplicarse por Message-ID / hilo y convertirse en un registro que un colega pueda revisar.
+- **Encaja**: unas decenas de EML con solicitudes legales de clientes o proveedores que deben deduplicarse por Message-ID (las repeticiones de hilo solo se avisan en el doctor) y convertirse en un registro que un colega pueda revisar.
 - **No encaja**: leer un buzón automáticamente o emitir opiniones legales y decisiones de aprobación por ti; el paquete solo lee los archivos que le entregas.
 
 <picture>
@@ -80,7 +80,7 @@ Recibe correos EML con solicitudes legales, los deduplica por hilo, clasifica el
 
    El quickstart lee los tres EML sintéticos y el manifiesto de adjuntos incluidos en el paquete y llama en orden a `legal_intake_doctor → legal_intake → legal_export_ledger`. Dentro de una sesión también puedes pedirlo directamente (traducción del prompt de demostración de `package.json`, `dsh.demo.prompt`):
 
-   > Tengo un correo de solicitud legal de un cliente y el manifiesto de adjuntos: deduplica por hilo, clasifica el tipo de solicitud y exporta un registro.
+   > Tengo un correo de solicitud legal de un cliente y el manifiesto de adjuntos: deduplica por Message-ID, clasifica el tipo de solicitud y exporta un registro.
 
    La salida debe terminar así:
 
@@ -139,7 +139,7 @@ Salida:
 
 - Un resumen de terminal: cuántos mensajes se leyeron, cuántas solicitudes nuevas, cuántos duplicados se omitieron y cuántos problemas detectó el control previo.
 - El registro: `$DSH_HOME/storages/dsh-legal-intake/exports/intake-ledger.xlsx`, hoja `Requests`, una fila por solicitud (`request_id`, `subject`, `from`, `received_at`, `type`, `status`, `attachments`).
-- Los registros de solicitud también se escriben en la tabla `requests` del dominio local `legal`; `request_id` es `req_` más los primeros 12 caracteres hexadecimales del SHA-256 de `Message-ID`.
+- Los registros de solicitud también se escriben en la tabla `requests` del dominio local `legal`; `request_id` es `req_` más los primeros 12 caracteres hexadecimales del SHA-256 de `Message-ID` por defecto; si otro mensaje ya usa ese prefijo, se alarga a 16/24/32 en lugar de sobrescribir el registro anterior.
 - El EML original y el manifiesto de adjuntos nunca se modifican.
 
 ### Ejemplos
@@ -147,7 +147,7 @@ Salida:
 Copia esta línea (traducción del prompt de demostración de `package.json`, `dsh.demo.prompt`):
 
 ```text
-Tengo un correo de solicitud legal de un cliente y el manifiesto de adjuntos: deduplica por hilo, clasifica el tipo de solicitud y exporta un registro.
+Tengo un correo de solicitud legal de un cliente y el manifiesto de adjuntos: deduplica por Message-ID, clasifica el tipo de solicitud y exporta un registro.
 ```
 
 O ejecútalo tú mismo (mockup ilustrativo (salida real renderizada): la captura viene de este comando):
@@ -245,7 +245,7 @@ Los pasos por síntoma / causa / acción están en [`TROUBLESHOOTING.md`](TROUBL
 <details>
 <summary>No se instala, ¿qué hago?</summary>
 
-Comprueba que DSH sea `>=0.2.1-rc.3 <0.4.0` y Node `>=24.9 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Comprueba que DSH sea `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` y Node `>=24.9.0 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -302,10 +302,10 @@ Las herramientas que escriben se marcan **R1 (escritura local)** y las de solo l
 - **Alpha / parcial / no contabilizado / no GA.** Sin promesa de producción ni conclusión legal, de aprobación o de transacción.
 - **Sin lectura automática del buzón.** No se conecta a buzones, OA ni nube; el texto EML y el manifiesto deben aportarlos tú (o la sesión).
 - **Adjuntos solo como metadatos.** No parsea contenido docx / pdf ni de otros adjuntos; los adjuntos duplicados, sin nombre o de 0 bytes solo se informan como problemas de control previo.
-- **Parseo EML ligero.** Solo se exigen `Subject` / `From`; no hay decodificación MIME multipart y el cuerpo se trata como texto plano. Si falta `Message-ID` se usa un hash del contenido y si falta `Thread-Id` se usa `Message-ID`.
+- **Parseo EML ligero.** Solo se exigen `Subject` / `From`; se despliegan cabeceras plegadas RFC 5322 y encoded-words RFC 2047, y se extraen metadatos de adjuntos de `multipart/*` simple (nombre, SHA-256, tamaño; base64/quoted-printable) sin analizar el contenido; el cuerpo sigue tratándose como texto plano. Si falta `Message-ID` se usa un hash del contenido y si falta `Thread-Id` se usa `Message-ID`.
 - **Clasificación por palabras clave.** Prueba `NDA` → `MSA` → revisión → disputa → cumplimiento en orden y toma la primera coincidencia, con `OTHER` por defecto; puede equivocarse.
 - **Deduplicación solo por `Message-ID`.** Un correo nuevo del mismo hilo con otro `Message-ID` no se deduplica; el control previo solo informa `E_LEGAL_THREAD_REPEATED`.
-- **Almacenamiento JSON KV.** El dominio `legal` (version 1) tiene una sola tabla `requests`, sin claves foráneas, transacciones entre tablas ni migraciones; `request_id` se deriva de los primeros 12 caracteres hexadecimales del hash de `Message-ID`.
+- **Almacenamiento JSON KV.** El dominio `legal` (version 1) tiene una sola tabla `requests`, sin claves foráneas, transacciones entre tablas ni migraciones; `request_id` usa por defecto los primeros 12 caracteres hexadecimales del hash de `Message-ID` y se alarga automáticamente si hay colisión de prefijo.
 - **Sin interfaz de cliente.** El paquete es solo host y no registra slots ni paquetes de cliente; todo pasa por la superficie de herramientas.
 - **Límites exactos.** Los límites por herramienta son exactamente la tabla «Superficie de herramientas» más `ACCEPTANCE.csv`.
 
@@ -320,7 +320,7 @@ Las herramientas que escriben se marcan **R1 (escritura local)** y las de solo l
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` de `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` de `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Plataformas | Donde corra DSH; solo archivos locales |
 | Datos | Sin red, sin llamada a modelo, sin subida |
@@ -376,7 +376,7 @@ Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, 
 
 Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [PerryLink](https://github.com/PerryLink) (todos Apache-2.0). Si te resulta útil, **una estrella ayuda a que la siguiente persona lo encuentre** — nada está bloqueado tras ella.
 
-- [@PerryLink](https://github.com/PerryLink) — creador y mantenedor: parseo EML y deduplicación por hilo, clasificación de solicitudes, control previo, precomprobación de conflictos, exportación del registro, la suite de quickstart y aceptación, y la documentación en cinco idiomas.
+- [@PerryLink](https://github.com/PerryLink) — creador y mantenedor: parseo EML y deduplicación por Message-ID, clasificación de solicitudes, control previo, precomprobación de conflictos, exportación del registro, la suite de quickstart y aceptación, y la documentación en cinco idiomas.
 - Índices de familia de dominio y principal: [Índice de dominio](https://perrylink.github.io/dsh-plugins/) · [Familia principal](https://github.com/PerryLink/dsh-kit).
 
 <details>
