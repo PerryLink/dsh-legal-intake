@@ -150,6 +150,6 @@
 <text x="846.421875" y="606" fill="#737b8d" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11" xml:space="preserve" font-weight="400">exports/ + legal.requests</text>
 <text x="44" y="630" fill="#737b8d" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" xml:space="preserve" font-weight="400">R0 legal_intake_doctor · legal_conflict_check      R1 legal_intake · legal_export_ledger</text>
 <text x="1056" y="630" fill="#737b8d" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" xml:space="preserve" font-weight="400" text-anchor="end">request_id = req_ + sha256(Message-ID)[:12]</text>
-<text x="44" y="650" fill="#737b8d" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11" xml:space="preserve" font-weight="400">0.2.9 · Apache-2.0 · synthetic sample only</text>
+<text x="44" y="650" fill="#737b8d" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11" xml:space="preserve" font-weight="400">0.2.11 · Apache-2.0 · synthetic sample only</text>
 <text x="1056" y="650" fill="#737b8d" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11" xml:space="preserve" font-weight="400" text-anchor="end">samples/quickstart/expected/result.json · 3 EML → 2 rows</text>
 </svg>
