@@ -6,7 +6,7 @@
 
 # dsh-legal-intake
 
-Versão atual `0.2.12`。
+Versão atual `0.2.13`。
 
 **Transforme uma pilha de e-mails de solicitações jurídicas em um registro local revisável — deduplicado por Message-ID, sem rede e sem chamar modelo.**
 
@@ -368,7 +368,7 @@ node samples/quickstart/run.mjs --check                  # comparar campo a camp
 
 O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-legal-intake-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
-O código TypeScript fica em `src/` e a saída de build em `lib/`. Versão atual do repositório `0.2.12`; `node --test test/*.test.mjs` passa (7 arquivos / 14 casos, 0 falhas). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow (quatro arquivos, zh/en × claro/escuro) e o diagrama de estrutura como SVG escrito à mão (flow-v5 claro e escuro) — e é seguro executar de novo; o antigo `dsh-legal-intake-flow-{light,dark}.svg` de versão única e as capturas de terminal ficam em `docs/assets/` para os links existentes, enquanto os READMEs referenciam apenas as imagens novas.
+O código TypeScript fica em `src/` e a saída de build em `lib/`. Versão atual do repositório `0.2.13`; `node --test test/*.test.mjs` passa (7 arquivos / 14 casos, 0 falhas). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow (quatro arquivos, zh/en × claro/escuro) e o diagrama de estrutura como SVG escrito à mão (flow-v5 claro e escuro) — e é seguro executar de novo; o antigo `dsh-legal-intake-flow-{light,dark}.svg` de versão única e as capturas de terminal ficam em `docs/assets/` para os links existentes, enquanto os READMEs referenciam apenas as imagens novas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `legal`, `intake`, `contract`, `perrylink`, `eml`
 

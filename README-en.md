@@ -6,7 +6,7 @@
 
 # dsh-legal-intake
 
-Current version `0.2.12`.
+Current version `0.2.13`.
 
 **Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by Message-ID, with no network and no model call.**
 
