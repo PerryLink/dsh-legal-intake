@@ -1,6 +1,6 @@
 {
   "name": "dsh-legal-intake",
-  "version": "0.2.14",
+  "version": "0.2.15",
   "description": "Legal request intake from EML, Message-ID dedupe and ledger export.",
   "type": "module",
   "main": "./lib/plugin/index.js",
