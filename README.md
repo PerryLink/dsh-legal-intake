@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地�
 dsh plugin --profile web add dsh-legal-intake
 ```
 
+### 装完后第一句试试
+
+> 我有一封客户发来的法务需求邮件和附件清单，帮我按 Message-ID 去重、判断需求类型，再导出一份台账。
+
+*(自带样例路径：`samples/quickstart/input`，零准备直接可测)*
+
+
 2. 最小配置（`cordis.patch.yml`，无需插件级配置键，依赖宿主 `tools` 与 `storageDomain` 服务）：
 
 ```yaml
@@ -34,11 +41,13 @@ dsh plugin --profile web add dsh-legal-intake
       name: dsh-legal-intake
 ```
 
-3. 运行随包样例验证：
+3. 运行随包样例验证，或在会话中发一条只读验活指令（例如：“先用 `legal_intake_doctor` 体检这批 `.eml` 邮件样本，再归类入库并导出 `intake-ledger.xlsx`”）：
 
 ```sh
 node samples/quickstart/run.mjs --check
 ```
+
+> **输入边界提示**：本插件仅解析用户本地提供的 `.eml` 邮件文本与附件元数据，**不直连邮箱服务器（IMAP/Exchange）**。
 
 卸载命令：`dsh plugin --profile web remove dsh-legal-intake`。
 

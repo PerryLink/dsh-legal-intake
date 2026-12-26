@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Local EML 
 dsh plugin --profile web add dsh-legal-intake
 ```
 
+### Try this first after install
+
+> 我有一封客户发来的法务需求邮件和附件清单，帮我按 Message-ID 去重、判断需求类型，再导出一份台账。
+
+*(Bundled sample: `samples/quickstart/input`)*
+
+
 2. Minimal configuration (`cordis.patch.yml`, requires host `tools` and `storageDomain` services):
 
 ```yaml
@@ -34,11 +41,13 @@ dsh plugin --profile web add dsh-legal-intake
       name: dsh-legal-intake
 ```
 
-3. Verify with the bundled sample:
+3. Verify with the bundled sample, or try a read-only first prompt in chat (*"Run `legal_intake_doctor` on this batch of `.eml` files, then ingest them and export `intake-ledger.xlsx`"*):
 
 ```sh
 node samples/quickstart/run.mjs --check
 ```
+
+> **Scope note**: Parses user-supplied local `.eml` email text and attachment metadata only — **never connects directly to IMAP or Exchange mail servers**.
 
 Uninstall with `dsh plugin --profile web remove dsh-legal-intake`.
 

@@ -30,6 +30,8 @@
 export DSH_HOME="$(mktemp -d)"
 dsh plugin --profile <profile> add dsh-legal-intake
 dsh --profile <profile> --dump-config | grep dsh-legal-intake
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-legal-intake
 ```
 
 ## The tool cannot find an input
