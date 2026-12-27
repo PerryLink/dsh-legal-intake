@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地处理 EML 与台账、无网络请求、无模型调用
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地处理 EML 与台账、无网络请求、无模型调用
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -51,6 +51,11 @@ node samples/quickstart/run.mjs --check
 
 卸载命令：`dsh plugin --profile web remove dsh-legal-intake`。
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **本地 EML 入库与去重**：`legal_intake` 解析 `Subject` / `From` / `Date` / `Message-ID` / `Thread-Id`（支持 RFC 5322 折叠头、RFC 2047 编码词与简单 `multipart/*` 附件元数据），按 `Message-ID` 去重后写入本地 `legal` 域 `requests` 表。
@@ -94,7 +99,7 @@ node samples/quickstart/run.mjs --check
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 宿主服务依赖 | `tools`、`storageDomain` |
 | 运行时依赖 | `fflate 0.8.3`、`xlsx 0.18.5`、`zod 4.6.6` |
