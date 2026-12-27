@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Local EML & ledger processing only, no network calls, no model calls
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Local EML & ledger processing only, no network calls, no model calls
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -95,7 +95,7 @@ No Schemastery configuration keys are required. Use `DSH_LEGAL_HOME` (default `$
 | Dimension | Requirement |
 |---|---|
 | DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
-| Node.js | `>=24.9.0 <25` |
+| Node.js | `>=24.9.0 <25 || >=26.13.1` |
 | Host Services | `tools`, `storageDomain` |
 | Runtime Dependencies | `fflate 0.8.3`, `xlsx 0.18.5`, `zod 4.6.6` |
 
