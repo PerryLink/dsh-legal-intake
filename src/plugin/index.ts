@@ -2,9 +2,10 @@ import path from'node:path';import type{Context}from'@deepseek-ai/cordis';import
 export const name='dsh-legal-intake';export const inject=['tools','storageDomain']
 export async function apply(ctx: Context): Promise<void> {
   const baseDir = process.env.DSH_LEGAL_HOME ?? path.join(process.env.DSH_HOME ?? process.cwd(), 'storages', 'dsh-legal-intake')
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
   const requests = await openLegal(ctx)
-  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
   const registerTools = () => {
     const disposers = createTools({ requests, baseDir }).map((t) => ctx.tools.register(t))
     return () => {
