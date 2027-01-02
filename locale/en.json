@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Legal request intake",
-    "description": "Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by thread, with no network and no model call."
+    "description": "Turn a pile of legal-request emails into a reviewable local ledger — deduplicated by thread, with no network and no model call.",
+    "detail": "docs/MARKET-en.md"
   }
 }
